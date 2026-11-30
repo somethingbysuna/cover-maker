@@ -15,3 +15,5 @@ A prévia 3D da caixa já está disponível e ainda precisa de ajustes visuais.
 ## Como usar
 
 Baixe ou clone o repositório e abra [dist/index.html](dist/index.html) no navegador. Selecione uma peça, importe a imagem, ajuste o enquadramento e clique em **Exportar**. O editor funciona offline, sem instalação.
+
+No Windows, o executável portátil está disponível nas [releases](../../releases). Ele extrai o editor para a pasta temporária e abre uma janela do Microsoft Edge. Se o Edge estiver indisponível, abre no navegador padrão.
