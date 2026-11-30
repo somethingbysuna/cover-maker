@@ -16,4 +16,4 @@ A prévia 3D da caixa já está disponível e ainda precisa de ajustes visuais.
 
 Baixe ou clone o repositório e abra [dist/index.html](dist/index.html) no navegador. Selecione uma peça, importe a imagem, ajuste o enquadramento e clique em **Exportar**. O editor funciona offline, sem instalação.
 
-No Windows, o executável portátil está disponível nas [releases](../../releases). Ele extrai o editor para a pasta temporária e abre uma janela do Microsoft Edge. Se o Edge estiver indisponível, abre no navegador padrão.
+No Windows, baixe o executável portátil nas [releases](../../releases). A partir da versão 0.1.1, ele inicia um servidor acessível apenas pelo próprio computador e abre o editor no navegador padrão. Para encerrar o servidor, clique com o botão direito no ícone **Cover Maker** na bandeja do Windows e escolha **Sair**.

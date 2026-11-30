@@ -1,5 +1,5 @@
 param(
-    [string]$OutputPath = (Join-Path $PSScriptRoot 'out/CoverMaker-0.1.exe')
+    [string]$OutputPath = (Join-Path $PSScriptRoot 'out/CoverMaker-0.1.1.exe')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,8 +15,8 @@ $resources = Get-ChildItem -LiteralPath $editor -File -Recurse | Sort-Object Ful
     $relative = $_.FullName.Substring($editor.Length + 1).Replace('\', '/')
     "/resource:$($_.FullName),Editor/$relative"
 }
-$options = @('/nologo', '/target:winexe', '/optimize+', '/utf8output', '/reference:System.Windows.Forms.dll', "/out:$output")
-& $compiler @options @resources (Join-Path $PSScriptRoot 'Launcher.cs')
+$options = @('/nologo', '/target:winexe', '/optimize+', '/utf8output', '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll', "/out:$output")
+& $compiler @options @resources (Join-Path $PSScriptRoot 'Launcher.cs') (Join-Path $PSScriptRoot 'LocalWebServer.cs')
 if ($LASTEXITCODE -ne 0) {
     throw "A compilação falhou com o código $LASTEXITCODE."
 }
