@@ -1,5 +1,5 @@
 param(
-    [string]$OutputPath = (Join-Path $PSScriptRoot 'out/CoverMaker-0.1.1.exe')
+    [string]$OutputPath = (Join-Path $PSScriptRoot 'out/CoverMaker-0.1.2.exe')
 )
 
 $ErrorActionPreference = 'Stop'

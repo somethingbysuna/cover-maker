@@ -582,7 +582,26 @@ const exportWidth = get("export-width");
 const exportHeight = get("export-height");
 const exportStyle = get("export-style");
 const exportType = get("export-type");
+const lockRatio = get("lock-ratio");
+const maxExportSize = Number(exportWidth.max);
 let exportFormat;
+let lastDimension = exportWidth;
+
+function matchExportRatio(input) {
+  if (!lockRatio.checked || !input.validity.valid) return;
+  const ratio = exportFormat.width / exportFormat.height;
+  const other = input === exportWidth ? exportHeight : exportWidth;
+  const scale = input === exportWidth ? 1 / ratio : ratio;
+  other.value = Math.max(1, Math.round(input.valueAsNumber * scale));
+}
+
+function syncRatioLimits() {
+  const ratio = exportFormat.width / exportFormat.height;
+  exportWidth.max = lockRatio.checked ? Math.min(maxExportSize, Math.floor(maxExportSize * ratio)) : maxExportSize;
+  exportHeight.max = lockRatio.checked ? Math.min(maxExportSize, Math.floor(maxExportSize / ratio)) : maxExportSize;
+  if (lockRatio.checked && lastDimension.validity.rangeOverflow) lastDimension.value = lastDimension.max;
+  matchExportRatio(lastDimension);
+}
 
 function syncExportMode() {
   const custom = exportMode.value === "custom";
@@ -607,12 +626,22 @@ get("export").addEventListener("click", () => {
   exportMode.value = "preset";
   exportWidth.value = width;
   exportHeight.value = height;
+  lastDimension = exportWidth;
+  lockRatio.checked = false;
+  syncRatioLimits();
   syncExportMode();
   syncExportType();
   exportDialog.showModal();
 });
 exportMode.addEventListener("change", syncExportMode);
 exportType.addEventListener("change", syncExportType);
+lockRatio.addEventListener("change", syncRatioLimits);
+for (const input of [exportWidth, exportHeight]) {
+  input.addEventListener("input", () => {
+    lastDimension = input;
+    matchExportRatio(input);
+  });
+}
 get("export-cancel").addEventListener("click", () => exportDialog.close());
 get("export-form").addEventListener("submit", async (event) => {
   event.preventDefault();

@@ -203,9 +203,10 @@ dialog {
 dialog::backdrop { background: #090910b8; }
 #export-piece, .export-note { color: var(--muted); font-size: 13px; }
 #export-piece { margin: 6px 0 18px; }
-#export-mode, #export-style, #export-type, .dimensions input { display: block; width: 100%; margin-top: 5px; }
+#export-mode, #export-style, #export-type, .dimensions input[type="number"] { display: block; width: 100%; margin-top: 5px; }
 .dimensions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border: 0; padding: 0; margin: 0; }
-.dimensions input { background: var(--field); border: 1px solid var(--line); color: inherit; border-radius: var(--field-radius); padding: 7px 8px; }
+.dimensions input[type="number"] { background: var(--field); border: 1px solid var(--line); color: inherit; border-radius: var(--field-radius); padding: 7px 8px; }
+.lock-ratio { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; margin: 0; }
 .export-actions { flex-wrap: wrap; justify-content: flex-end; margin-top: 20px; }
 .export-actions button:not(.primary) { padding: 8px 12px; color: inherit; background: var(--hover); border: 1px solid var(--line); border-radius: 999px; }
 @container (max-width: 600px) {
